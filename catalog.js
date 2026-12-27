@@ -1,0 +1,180 @@
+// Confirm phone, WhatsApp and map destination with the shop before launch.
+const store = {
+  phone: "917093056048",
+  whatsapp: "",
+  map: "https://www.google.com/maps/search/?api=1&query=Just+Lookin+NTR+Circle+Patamata+Vijayawada",
+};
+const categories = [
+  "Shirts",
+  "T-Shirts",
+  "Jeans",
+  "Formals",
+  "Accessories",
+  "Footwear",
+];
+const products = [
+  ["Ivory Linen Shirt", 1890, "Ivory", "Linen", "main", "detail", "shirt", 0],
+  ["Camp Collar Shirt", 1890, "Merlot", "Casual", 1],
+  ["Striped Oxford Shirt", 1890, "Blue", "Formal", 2],
+  ["Utility Overshirt", 1890, "Olive", "Casual", 3],
+  ["Oversized T-Shirt", 1790, "Charcoal", "Oversized", 4],
+  ["Textured Polo", 2290, "Ecru", "Polos", 5],
+  ["Regular T-Shirt", 1490, "Green", "Regular", 6],
+  ["Rugby T-Shirt", 2490, "Navy", "Striped", 7],
+  ["Straight Jeans", 3490, "Indigo", "Straight", 8],
+  ["Relaxed Jeans", 3790, "Washed blue", "Relaxed", 9],
+  ["Slim Jeans", 3490, "Charcoal", "Slim", 10],
+  ["Straight Jeans", 3790, "Ecru", "Straight", 11],
+  ["White Poplin Shirt", 2990, "White", "Shirts", 12],
+  ["Charcoal Trousers", 3490, "Charcoal", "Trousers", 13],
+  ["Navy Blazer", 7990, "Navy", "Blazers", 14],
+  ["Office Shirt", 3290, "Pale blue", "Shirts", 15, "extra0"],
+  ["Leather Belt", 990, "Espresso", "Belts", "belt", 16],
+  ["Bifold Wallet", 1490, "Black", "Wallets", 17],
+  ["Tortoiseshell Sunglasses", 1790, "Amber", "Sunglasses", 18],
+  ["Braided Belt", 1290, "Black", "Belts", 19],
+  ["Pleated Trousers", 2490, "Espresso", "Trousers", 20, "weekend"],
+  ["Sage Linen Shirt", 1890, "Sage", "Linen", 21],
+  ["Textured Knit Polo", 2990, "Ivory", "Polos", 22],
+  ["Wide Pleated Trousers", 4490, "Navy", "Trousers", 23],
+  ["Rust Linen Shirt", 1990, "Rust", "Linen"],
+  ["Resort Print Shirt", 1790, "Navy", "Casual"],
+  ["Satin Evening Shirt", 2190, "Black", "Party"],
+  ["Corduroy Overshirt", 2390, "Sand", "Casual"],
+  ["Chambray Shirt", 1690, "Sky blue", "Casual"],
+  ["Microprint Shirt", 1890, "Burgundy", "Party"],
+  ["Crew Neck Tee", 790, "White", "Regular"],
+  ["Knit Polo", 1990, "Navy", "Polos"],
+  ["Oversized T-Shirt", 1190, "Rust", "Oversized"],
+  ["Classic Polo", 1590, "Black", "Polos"],
+  ["Breton Tee", 1290, "Ivory", "Striped"],
+  ["Washed Tee", 990, "Lilac", "Regular"],
+  ["Straight Jeans", 3290, "Black", "Straight"],
+  ["Baggy Jeans", 2990, "Stone grey", "Baggy"],
+  ["Tapered Jeans", 2790, "Mid blue", "Tapered"],
+  ["Carpenter Jeans", 3190, "Vintage blue", "Relaxed"],
+  ["Relaxed Jeans", 3390, "Raw indigo", "Relaxed"],
+  ["Wide Leg Jeans", 2990, "Light blue", "Wide"],
+  ["Chinos", 2390, "Sand", "Trousers"],
+  ["Suit Trousers", 2890, "Black", "Trousers"],
+  ["Dinner Jacket", 6990, "Cream", "Blazers"],
+  ["Velvet Blazer", 7490, "Burgundy", "Blazers"],
+  ["Formal Shirt", 1990, "Light grey", "Shirts"],
+  ["Tailored Waistcoat", 3490, "Midnight", "Waistcoats"],
+  ["Low Top Sneakers", 2290, "White", "Sneakers"],
+  ["Oxford Shoes", 3290, "Black", "Oxfords"],
+  ["Suede Loafers", 2790, "Brown", "Loafers"],
+  ["Chelsea Boots", 3990, "Black", "Boots"],
+  ["Woven Belt", 1190, "Tan", "Belts"],
+  ["Classic Watch", 2490, "Silver", "Watches"],
+  ["Check Shirt", 1590, "Mustard", "Casual"],
+  ["Cargo Pants", 2190, "Charcoal", "Cargos"],
+  ["Cargo Pants", 2190, "Olive", "Cargos"],
+  ["Embroidered Kurta", 2690, "Burgundy", "Festive"],
+  ["Festive Kurta", 2490, "Ivory", "Festive"],
+  ["Jacquard Kurta", 2890, "Navy", "Festive"],
+].map(([name, price, colour, style, ...original], id) => {
+  const cat =
+    id < 20
+      ? Math.floor(id / 4)
+      : id < 24
+        ? [3, 0, 1, 3][id - 20]
+        : id < 48
+          ? Math.floor((id - 24) / 6)
+          : id < 52
+            ? 5
+            : id < 54
+              ? 4
+              : id === 54
+                ? 0
+                : id < 57
+                  ? 2
+                  : 3;
+  const sizes =
+    cat === 5
+      ? ["7", "8", "9", "10", "11"]
+      : cat === 2 || ["Trousers", "Belts"].includes(style)
+        ? ["30", "32", "34", "36"]
+        : cat === 4
+          ? ["One size"]
+          : ["S", "M", "L", "XL"];
+  const images = [
+    ...original,
+    ...Array.from({ length: 5 }, (_, j) => `sku${id}-${j}`),
+  ];
+  return { id, name, price, colour, style, images, cat, sizes };
+});
+const looks = [
+  [
+    "Campus",
+    [
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 17, 18, 19, 21, 22, 24, 25, 27, 28, 30,
+      31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 48, 52, 53, 54, 55, 56,
+    ],
+  ],
+  [
+    "Work",
+    [
+      0, 2, 5, 8, 12, 13, 14, 15, 16, 17, 20, 21, 22, 23, 28, 31, 33, 42, 43,
+      46, 47, 49, 50, 52, 53,
+    ],
+  ],
+  [
+    "Weekend",
+    [
+      0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+      27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 48, 50, 51,
+      52, 53, 54, 55, 56,
+    ],
+  ],
+  [
+    "Celebrations",
+    [
+      0, 1, 10, 12, 13, 14, 15, 16, 17, 20, 23, 26, 29, 33, 36, 43, 44, 45, 46,
+      47, 49, 50, 51, 53, 57, 58, 59,
+    ],
+  ],
+];
+// Order of each item's hotspot is the same as its product ID in this look.
+const weekly = [
+  [
+    "Campus Essential",
+    [4, 9, 48, 18],
+    [
+      [55, 30],
+      [42, 62],
+      [36, 90],
+      [26, 12],
+    ],
+  ],
+  [
+    "Modern Gentleman",
+    [15, 13, 49, 16],
+    [
+      [52, 28],
+      [43, 65],
+      [55, 92],
+      [49, 46],
+    ],
+  ],
+  [
+    "Weekend Escape",
+    [0, 30, 42, 50],
+    [
+      [33, 33],
+      [53, 28],
+      [53, 62],
+      [45, 92],
+    ],
+  ],
+  [
+    "After Dark",
+    [26, 43, 53, 51],
+    [
+      [51, 26],
+      [43, 65],
+      [81, 49],
+      [55, 92],
+    ],
+  ],
+];
