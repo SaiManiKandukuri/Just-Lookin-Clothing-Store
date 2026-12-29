@@ -23,7 +23,7 @@ function shelf(title, ids, dest) {
 }
 function homeSections() {
   const recent = stored("jlRecent").filter((x) => products[x]);
-  return `<section class="pad shopcats"><h2>Shop by <i>category</i></h2><div>${categories.map((n, i) => `<a href="#category/${i}">${img([0, 5, 9, 14, "belt", "sku50-2"][i])}<span>${n}</span></a>`).join("")}</div></section>
+  return `<section class="pad shopcats"><h2>Shop by <i>category</i></h2><div>${categories.map((n, i) => `<a href="#category/${i}">${img([0, 5, 9, 14, "belt", "sku50-2", "mc-navy-fit"][i])}<span>${n}</span></a>`).join("")}</div></section>
  <section id="weekly"><div class="stage"><div class="stageTop"><h2>Outfit of the <i>Week</i></h2><div>${weekly.map((_, k) => `<button data-week="${k}">0${k + 1}</button>`).join("")}</div></div>
  <div class="slides">${weekly.map(outfitPanel).join("")}</div></div></section>
  ${occasions()}

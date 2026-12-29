@@ -88,7 +88,7 @@ main {
 }
 .shopcats > div {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   gap: 1vw;
 }
 .shopcats a {
@@ -102,7 +102,7 @@ main {
   aspect-ratio: 0.8;
   object-position: top;
 }
-.shopcats a:last-child img {
+.shopcats a:nth-child(6) img {
   object-position: center;
 }
 .shelf {
@@ -742,3 +742,8 @@ main {
 
 .sample:has(.printed) .pics .zoom[data-photo^="polo-"]:nth-child(3) img{object-fit:contain}
 .more span b{flex-shrink:0}
+
+.photo.trousersCard{aspect-ratio:2/3}
+.sample .pics .zoom[data-photo^="mc-"] img{object-fit:contain}
+.sample:has([data-photo^="mc-"]) .options{flex-wrap:wrap}
+@media(max-width:1000px){.shopcats a:last-child{grid-column:2}}

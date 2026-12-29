@@ -11,6 +11,7 @@ const categories = [
   "Formals",
   "Accessories",
   "Footwear",
+  "Trousers",
 ];
 const products = [
   ["Ivory Linen Shirt", 1890, "Ivory", "Linen", "main", "detail", "shirt", 0],
@@ -246,3 +247,20 @@ const zipPolos = poloRange('zip', [
   ['khaki','Olive Khaki','#b8a364','Polo Sport']
 ]);
 const newPolos = zipPolos.flatMap((top,i)=>stripedPolos[i]?[top,stripedPolos[i]]:[top]);
+
+const trousers = [
+ ['cream','Ivory Cream','#eee2ce','warm'],
+ ['navy','Midnight Navy','#10162c','cool'],
+ ['olive','Dark Olive','#35362a','warm'],
+ ['grey','Light Grey','#c9cbcb','mono'],
+ ['brown','Chocolate Brown','#39241f','range'],
+ ['white','White','#fffefd','cool'],
+ ['black','Black','#101014','mono'],
+ ['beige','Sand Beige','#d9bea5','range']
+].map(([key,colour,hex,detail])=>{
+ const id=products.length;
+ const images=[...new Set([key+'-look',key+'-fit',key+'-detail',detail,'range'])].map(x=>'mc-'+x);
+ return products[id]={id,key,colour,hex,images,cat:6,style:'Flat Front',code:'MANCAVE',name:'Flat Front Trousers',
+ price:699,sizes:['30','32','34','36','38'],trouser:true,
+ description:'Flat front with slanted side pockets, belt loops and a single waist button. Model photos are AI-generated. See the original for colour and label details.'};
+});
