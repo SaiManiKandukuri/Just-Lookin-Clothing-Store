@@ -747,3 +747,8 @@ main {
 .sample .pics .zoom[data-photo^="mc-"] img{object-fit:contain}
 .sample:has([data-photo^="mc-"]) .options{flex-wrap:wrap}
 @media(max-width:1000px){.shopcats a:last-child{grid-column:2}}
+
+.solidCard,.sample:has([data-photo^="m1166-"]) .more a>div{aspect-ratio:2/3}
+.sample .pics .zoom[data-photo^="m1166-"] img{object-fit:contain}
+.sample:has([data-photo^="m1166-"]) .swatches.printed{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.sample:has([data-photo^="m1166-"]) .swatches a{width:100%;max-width:38px;height:auto;aspect-ratio:1}

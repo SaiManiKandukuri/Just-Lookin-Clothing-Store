@@ -264,3 +264,29 @@ const trousers = [
  price:699,sizes:['30','32','34','36','38'],trouser:true,
  description:'Flat front with slanted side pockets, belt loops and a single waist button. Model photos are AI-generated. See the original for colour and label details.'};
 });
+
+const solids = [
+ ["purple", "Deep Violet", "#352743", []],
+ ["cream", "Vanilla Cream", "#f7f3cf", ["duo"]],
+ ["olive", "Olive Green", "#43593e", ["trio"]],
+ ["ice", "Ice Grey", "#cfdcde", []],
+ ["white", "White", "#fafafa", ["fold", "pair"]],
+ ["navy", "Midnight Navy", "#12203b", ["navy-fold", "fold"]],
+ ["blue", "Dusty Blue", "#88acbf", []],
+ ["rose", "Rose Red", "#ab4057", ["trio"]],
+ ["emerald", "Bottle Green", "#073e36", ["dark"]],
+ ["stone", "Stone Beige", "#ccc8b9", []],
+ ["plum", "Dark Aubergine", "#2e1729", []],
+ ["khaki", "Tobacco Khaki", "#735730", []],
+ ["yellow", "Butter Yellow", "#ecc874", []],
+ ["wine", "Burgundy", "#55152c", ["duo", "navy-fold"]],
+ ["sage", "Sage Green", "#769486", []],
+ ["black", "Black", "#161617", ["trio", "dark"]],
+ ["copper", "Copper Brown", "#ac5724", ["full", "collar", "cuffs", "pair"]]
+].map(([key,colour,hex,extra])=>{
+ const id=products.length;
+ const images=[key+'-look',key+'-fit',key+'-detail',...extra,'range'].map(x=>'m1166-'+x);
+ return products[id]={id,key,colour,hex,images,cat:0,style:'Solid',code:'ZARA M1166',name:'Super Slim Fit Solid Shirt',
+ price:599,sizes:['M','L','XL','XXL'],solid:true,
+ description:'Pointed collar, matching buttons and long sleeves with adjustable cuffs. Model photos are AI-generated. Check the original photos for colour and label details.'};
+});
