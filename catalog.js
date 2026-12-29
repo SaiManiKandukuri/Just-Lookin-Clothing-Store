@@ -342,3 +342,24 @@ const lacoste = [
  price:599,sizes:['M','L','XL','XXL'],lac:true,
  description:'Pointed collar, white buttons and a crocodile emblem on the chest. Model photos are AI-generated. See the original for colour, check placement and logo details.'};
 });
+
+const jacquard = [
+ ["ice", "Ice Blue", "#c5dff1"],
+ ["coal", "Charcoal", "#242522"],
+ ["ivory", "Warm Ivory", "#f5ebe1"],
+ ["plum", "Dark Plum", "#391326"],
+ ["lemon", "Butter Yellow", "#fff7cb"],
+ ["black", "Jet Black", "#0e0c12"],
+ ["pink", "Coral Pink", "#f7b2ae"],
+ ["navy", "Midnight Navy", "#11152a"],
+ ["grey", "Silver Grey", "#ccd0d3"],
+ ["wine", "Burgundy", "#820d2d"],
+ ["white", "White", "#fafaff"],
+ ["teal", "Deep Teal", "#124158"]
+].map(([key,colour,hex])=>{
+ const id=products.length;
+ const images=[key+'-look',key+'-fit',key+'-detail','range'].map(x=>'jq-'+x);
+ return products[id]={id,key,colour,hex,images,cat:0,style:'Striped',code:'MANCAVE®',name:'Premium Horizontal Striped Jacquard Shirt',
+ price:599,sizes:['M','L','XL','XXL'],jq:true,
+ description:'Tonal horizontal bands alternate smooth and textured weaves. Button-down collar and a small moustache emblem on the chest pocket. Model photos are AI-generated. See the original for colour, stripe placement and logo details.'};
+});
