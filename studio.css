@@ -758,3 +758,8 @@ main {
 .sample:has([data-photo^="linen-"]) .swatches{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
 .sample:has([data-photo^="linen-"]) .swatches a{width:100%;max-width:38px;height:auto;aspect-ratio:1}
 .swatches a[title="Oat Stripe"]{background:repeating-linear-gradient(90deg,#fffdf5 0 3px,#ada994 3px 6px)}
+
+.sample:has([data-photo^="lac-"]) .more a>div{aspect-ratio:2/3}
+.sample .pics .zoom[data-photo^="lac-"] img{object-fit:contain}
+.sample:has([data-photo^="lac-"]) .swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.sample:has([data-photo^="lac-"]) .swatches a{width:100%;max-width:48px;height:auto;aspect-ratio:1}

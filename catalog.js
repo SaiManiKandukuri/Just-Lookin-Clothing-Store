@@ -322,3 +322,23 @@ const linens = [
  price:799,sizes:['M','L','XL','XXL'],linen:true,
  description:(key==='stripe'?'Narrow oat and ivory stripes. ':key==='sand'?'A delicate sprig at the collar. ':'')+'Pointed collar and a textured weave. Model photos are AI-generated. See original photos for colour, logo and garment details.'};
 });
+
+const lacoste = [
+ ["buffalo", "Red Buffalo", "#ae001c"],
+ ["rose", "Navy Rose", "#303555"],
+ ["blush", "Blush White", "#f6e6e5"],
+ ["forest", "Forest Navy", "#102e32"],
+ ["mono", "Black and White", "#77787d"],
+ ["ivory", "Ivory Tartan", "#d4b6a2"],
+ ["sky", "Sky Blue", "#81aecf"],
+ ["ruby", "Crimson Tartan", "#93051e"],
+ ["scarlet", "Scarlet Plaid", "#c91b38"],
+ ["peach", "Peach Sand", "#efbfb3"],
+ ["midnight", "Midnight Red", "#11182e"]
+].map(([key,colour,hex])=>{
+ const id=products.length;
+ const images=[key+'-look',key+'-fit',key+'-detail','range'].map(x=>'lac-'+x);
+ return products[id]={id,key,colour,hex,images,cat:0,style:'Checked',code:'Lacoste',name:'Custom Fit Check Shirt',
+ price:599,sizes:['M','L','XL','XXL'],lac:true,
+ description:'Pointed collar, white buttons and a crocodile emblem on the chest. Model photos are AI-generated. See the original for colour, check placement and logo details.'};
+});
