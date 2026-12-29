@@ -290,3 +290,35 @@ const solids = [
  price:599,sizes:['M','L','XL','XXL'],solid:true,
  description:'Pointed collar, matching buttons and long sleeves with adjustable cuffs. Model photos are AI-generated. Check the original photos for colour and label details.'};
 });
+
+const linens = [
+ ["white", "White", "#f9faff", 2],
+ ["pearl", "Pearl Beige", "#e8e1da", 2],
+ ["taupe", "Taupe", "#82776b", 2],
+ ["olive", "Olive Green", "#727946", 2],
+ ["silver", "Silver Grey", "#cdd2d5", 2],
+ ["chestnut", "Chestnut Brown", "#673f30", 2],
+ ["lemon", "Lemon Yellow", "#eee6ab", 2],
+ ["aqua", "Aqua Blue", "#9bdee4", 2],
+ ["mint", "Mint Green", "#78d1b8", 1],
+ ["sand", "Sand Embroidery", "#e2d6bc", 1],
+ ["mocha", "Mocha Brown", "#584337", 1],
+ ["black", "Black", "#101014", 1],
+ ["indigo", "Indigo Blue", "#1c3065", 1],
+ ["stripe", "Oat Stripe", "#ada994", 1],
+ ["pink", "Blush Pink", "#efcce2", 1],
+ ["flax", "Natural Flax", "#c9bfa9", 1],
+ ["moss", "Khaki Green", "#999369", 0],
+ ["wine", "Deep Wine", "#48202d", 0],
+ ["cream", "Light Cream", "#e1dec7", 0],
+ ["sky", "Sky Blue", "#b4d3ef", 0],
+ ["navy", "Midnight Navy", "#0c142c", 0],
+ ["espresso", "Espresso", "#2b201d", 0]
+].map(([key,colour,hex,group])=>{
+ const id=products.length;
+ const images=[key+'-look',key+'-fit',key+'-detail','group'+group,'range'].map(x=>'linen-'+x);
+ const style=key==='stripe'?'Striped':key==='sand'?'Embroidered':'Solid';
+ return products[id]={id,key,colour,hex,images,cat:0,style,code:'Linen Club Studio',name:'Contemporary Fit '+style+' Shirt',
+ price:799,sizes:['M','L','XL','XXL'],linen:true,
+ description:(key==='stripe'?'Narrow oat and ivory stripes. ':key==='sand'?'A delicate sprig at the collar. ':'')+'Pointed collar and a textured weave. Model photos are AI-generated. See original photos for colour, logo and garment details.'};
+});
