@@ -702,3 +702,31 @@ main {
     margin: 5px auto;
   }
 }
+.sample .pics .zoom{height:auto!important;aspect-ratio:2/3}
+.sample .pics .zoom img{width:100%;height:100%;object-fit:cover;transform:none!important;clip-path:none!important}
+.sample .ref{letter-spacing:.16em;font-size:11px;color:var(--wine)}
+.sample .price{font-size:17px;padding-bottom:22px}
+.sample .shade{display:flex;align-items:center;gap:12px;margin:24px 0 16px}
+.shade span{background:#79391f;border:2px solid var(--paper);outline:1px solid #76361d;width:24px;height:24px;border-radius:50%}
+.shade button{margin-left:auto;font-size:13px}
+.sample .copy{line-height:1.55;font-size:15px;margin:0 0 20px;color:#49433b}
+.sample .note{font-size:12px;line-height:1.45;color:#6e665e;margin:16px 0}
+.sample .dots button{height:auto;aspect-ratio:1}
+@media(max-width:700px){.sample .pics .zoom{height:137vw!important;aspect-ratio:auto}.sample .pics .zoom img{object-fit:contain}.sample .pics .zoom:nth-child(-n+2) img{object-fit:cover;object-position:center 8%}.sample section{padding:16px 5vw 32px}.sample h1{font-size:10vw;margin:10px 0}.sample h1 br{display:none}.sample h1 i:before{content:" "}}
+.shadeName{display:flex;align-items:center;margin-top:19px;font-size:15px}
+.shadeName button{margin-left:auto;font-size:12px}
+.swatches{display:flex;gap:13px;margin:16px 0 21px}
+.swatches a{width:37px;height:37px;border-radius:50%;border:3px solid var(--paper);background:var(--chip);box-shadow:inset 0 0 0 1px #0002;outline:1px solid transparent}
+.swatches a:hover,.swatches a[aria-current=true]{outline:2px solid var(--wine)}
+.more{padding:2vw 2.2vw 6vw}
+.more h2{margin:0 0 1.5vw;font-size:3.6vw}
+.more>div{display:grid;grid-template-columns:repeat(5,1fr);gap:1vw}
+.more a{display:block}
+.more a div{position:relative;aspect-ratio:2/3}
+.more img{width:100%;height:100%;position:absolute;inset:0;transition:opacity .3s}
+.more img+img{opacity:0}
+.more a:hover img+img{opacity:1}
+.more span{display:flex;align-items:center;gap:10px;margin-top:13px;font-size:16px}
+.more b{width:14px;height:14px;border-radius:50%;border:1px solid #0002}
+@media(max-width:700px){.more{padding:0 5vw 95px}.more h2{font-size:9vw;margin-bottom:18px}.more>div{grid-template-columns:repeat(2,1fr);gap:24px 10px}.more span{font-size:14px;margin-top:8px}.swatches{gap:clamp(5px,3vw,15px)}.shadeName button{font-size:10px}.shadeName{font-size:14px}}
+.sample .price{font-size:26px;padding-bottom:12px}.sample .options{margin:9px 0 15px}.sample .labelLink{margin:15px 0}.sample .copy{margin-bottom:12px}.sample .swatches{margin-bottom:16px}

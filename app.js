@@ -67,11 +67,12 @@ function heart(i, label = "") {
 }
 function card(p) {
   const { id, name, colour, price, images } = p;
-  return `<article><a href="#item/${id}"><div class="photo p${id}"><img loading="lazy" src="assets/${id === 0 ? 0 : id === 16 ? 16 : images[0]}.jpg" alt="${name}"><img loading="lazy" class="alternate" src="assets/sku${id}-2.jpg" alt=""></div><div class="caption">${name}<small>${colour}</small>${money(price)}</div></a>${heart(id)}<div class="buys"><button data-preview="${id}">Quick view</button><button data-quick="${id}">+ Add</button></div></article>`;
+  return `<article><a href="#item/${id}"><div class="photo p${id}"><img loading="lazy" src="assets/${id === 0 ? 0 : id === 16 ? 16 : images[0]}.jpg" alt="${name}"><img loading="lazy" class="alternate" src="assets/${p.key?images[1]:"sku"+id+"-2"}.jpg" alt=""></div><div class="caption">${name}<small>${colour}</small>${money(price)}</div></a>${heart(id)}<div class="buys"><button data-preview="${id}">Quick view</button><button data-quick="${id}">+ Add</button></div></article>`;
 }
 const grid = (ids) =>
   `<div class="grid">${ids.map((i) => card(products[i])).join("")}</div>`;
 const arrivals = [
+  shades[0].id,
   1, 22, 6, 15, 24, 37, 48, 59, 25, 35, 45, 52, 0, 3, 9, 14, 18, 8, 21,
 ];
 function home() {
@@ -160,9 +161,9 @@ function listing(page, id) {
       : page === "trending"
         ? popular.map((i) => products[i])
         : category
-          ? products.filter((p) => p.cat === id)
+          ? products.filter((p) => p.cat === id).sort((a,b)=>Number(!!b.key)-Number(!!a.key))
           : page === "new"
-            ? [22, 23, ...arrivals.filter((i) => i !== 22 && i !== 23)].map(
+            ? [...shades.map(q=>q.id), 23, ...arrivals.slice(1)].map(
                 (i) => products[i],
               )
             : products;
@@ -180,7 +181,7 @@ function listing(page, id) {
    "Colour",
    list.map((p) => p.colour),
  )}
- <label>Max price <output>₹8,000</output><input type="range" name="Price" min="1000" max="8000" step="100" value="8000"></label><button class="primary wide">Apply filters</button></form><div id="matches"></div></div></section>`;
+ <label>Max price <output>₹8,000</output><input type="range" name="Price" min="500" max="8000" step="100" value="8000"></label><button class="primary wide">Apply filters</button></form><div id="matches"></div></div></section>`;
   const form = $("#filters");
   function update() {
     const hits = list.filter(
@@ -195,7 +196,7 @@ function listing(page, id) {
           .toLowerCase()
           .split(/\s+/)
           .every((word) =>
-            [p.name, p.colour, p.style, categories[p.cat]]
+            [p.name, p.colour, p.style,p.code, categories[p.cat]]
               .join(" ")
               .toLowerCase()
               .includes(word),
@@ -263,20 +264,33 @@ function item(i) {
     )
     .join("");
   return `<div class="crumb"><a href="#home">Home</a> / <a href="#category/${p.cat}">${categories[p.cat]}</a> / ${p.name}</div>
- <div class="product split"><div class="gallery">${i === 0 ? '<div class="mobile gallery-actions"><a href="#category/0" aria-label="Back to shirts">←</a>' + heart(i) + "</div>" : ""}<div class="pics">${photos}</div>${p.images.length > 1 ? `<div class="dots">${p.images.map((src, j) => `<button aria-label="Photo ${j + 1}" data-dot="${j}">${img(src)}</button>`).join("")}</div>` : ""}</div>
- <section><h1>${p.name}</h1><div class="price">${money(p.price)}</div>
+ <div class="product split ${p.key?"sample":""}"><div class="gallery">${i === 0 ? '<div class="mobile gallery-actions"><a href="#category/0" aria-label="Back to shirts">←</a>' + heart(i) + "</div>" : ""}<div class="pics">${photos}</div>${p.images.length > 1 ? `<div class="dots">${p.images.map((src, j) => `<button aria-label="Photo ${j + 1}" data-dot="${j}">${img(src)}</button>`).join("")}</div>` : ""}</div>
+ ${p.key?`<section><small class="ref">SHIRTS &nbsp; / &nbsp; R1139</small><h1>Floral Embroidered <br><i>Shirt</i></h1>
+<div class="price">${money(p.price)}</div>
+<div class="shadeName">Colour &nbsp;·&nbsp; <strong>${p.colour}</strong><button class="under" onclick="zoomView(4)">Original colours</button></div>
+<div class="swatches" aria-label="Choose colour">${shades.map(q=>`<a href="#item/${q.id}" aria-label="${q.colour}" title="${q.colour}" aria-current="${q.id===i}" style="--chip:${q.hex}"></a>`).join("")}</div>
+<label>Size</label><div class="options">${p.sizes.map(n=>`<button data-size="${n}">${n}</button>`).join("")}</div>
+<p class="copy">${p.description} trace the front and sleeves. Finished with a pointed collar and buttoned cuffs.</p>
+<button class="primary wide" data-act="ask">Enquire on WhatsApp</button>
+<button class="outline wide" data-quick="${i}">Add to bag</button>
+<button class="under labelLink" onclick="zoomView(2)">View original label &amp; stitching</button>
+${heart(i,"Save to wishlist")}
+<details><summary>Size &amp; fit</summary>Available in M, L, XL and XXL. Ask the store for measurements.</details>
+<details><summary>Visit the store</summary><a href="#visit">Near NTR Circle, Patamata, Vijayawada · Directions</a></details>
+<p class="note">AI model previews may vary in shade and stitch placement. Photos 3–5 show the original garments.</p></section>`:` <section><h1>${p.name}</h1><div class="price">${money(p.price)}</div>
  <p>Colour · ${p.colour}</p><div class="options">${variants.map((j) => `<a href="#item/${j}" class="${i === j ? "selected" : ""}">${products[j].colour}</a>`).join("")}</div>
  <div class="row"><label>Size</label>${p.sizes.length > 1 ? '<button class="under" data-act="guide">Size guide</button>' : ""}</div>
  <div class="options">${p.sizes.map((n) => `<button data-size="${n}">${n}</button>`).join("")}</div>
  <button class="primary wide" data-act="ask">Enquire on WhatsApp</button><button class="outline wide" data-quick="${id}">Add to bag</button>${heart(i, "Save to wishlist")}
  <details><summary>Product details</summary>${p.style} · ${p.colour}. Ask our Patamata team for fabric, fit and care details.</details>
- <details><summary>Visit the store</summary><a href="#visit">Near NTR Circle, Patamata, Vijayawada · Directions</a></details></section></div>
- <section class="pad"><h2>You may also like</h2>${grid(
+ <details><summary>Visit the store</summary><a href="#visit">Near NTR Circle, Patamata, Vijayawada · Directions</a></details></section>
+`}</div>
+${p.key?`<section class="more"><h2>You may also like <i>this</i></h2><div>${shades.filter(q=>q.id!==i).map(q=>`<a href="#item/${q.id}"><div>${img(q.images[0],q.colour)}${img(q.images[1],"")}</div><span><b style="background:${q.hex}"></b>${q.colour}</span></a>`).join("")}</div></section>`:` <section class="pad"><h2>You may also like</h2>${grid(
    products
      .filter((x) => x.cat === p.cat && x.id !== i)
      .slice(0, 4)
      .map((x) => x.id),
- )}</section>`;
+ )}</section>`}`;
 }
 function wishlist() {
   return `<section class="pad"><h1><i>Wishlist</i> <sup>${saved.length}</sup></h1>${saved.length ? `<div class="wish">${grid(saved)}<section><h2>Your <i>selection</i></h2><p>${saved.length} saved · ${money(saved.reduce((v, i) => v + products[i].price, 0))}</p><p>Check availability with our Patamata store.</p><button class="primary wide" data-act="all">Ask about all on WhatsApp</button><a href="#new" class="under">Continue browsing</a></section></div>` : '<p>Tap a heart to save pieces here on this device.</p><a href="#new" class="primary">Explore new arrivals</a>'}</section>`;
@@ -289,6 +303,7 @@ function enquire(ids, items) {
   const lines = ids.map((i, index) => {
     let p = products[i],
       size = items ? items[index].size : selectedSize;
+    if(p.code) return [p.name,p.colour,size && "Size "+size,p.code,money(p.price)].filter(Boolean).join(" · ");
     return (
       p.name +
       " · " +
@@ -345,7 +360,7 @@ function render() {
   else if (page === "item") {
     remember(id);
     main.innerHTML = item(id);
-    if (products[id].sizes.length === 1) selectedSize = products[id].sizes[0];
+    if (!products[id].key && products[id].sizes.length === 1) selectedSize = products[id].sizes[0];
     const pics = $(".pics");
     const track = () => {
       $$("[data-dot]").forEach((b, j) =>

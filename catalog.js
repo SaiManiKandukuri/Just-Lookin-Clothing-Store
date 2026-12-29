@@ -178,3 +178,16 @@ const weekly = [
     ],
   ],
 ];
+
+const shades=[
+ ["rust","Rust Brown","#803b22","label","51","Ivory flowers and copper-coloured vines"],
+ ["sand","Sand Beige","#decaac","sandlabel","trio","Champagne flowers and tonal beige vines"],
+ ["olive","Olive Green","#3e422b","sandlabel","trio","Ivory flowers and dark olive vines"],
+ ["black","Black","#151417","folds","trio","Ivory flowers and black-on-black vines"],
+ ["khaki","Khaki Brown","#635039","folds","pair","Cream flowers and tonal brown vines"],
+ ["white","White","#fffefa","folds","pair","Pale gold flowers and white-on-white vines"]
+].map(([key,colour,hex,label,full,description],k)=>{
+ const id=products.length;
+ const images=k?[key+'-front',key+'-angle',label,full,'49']:['front','angle','label','51','49'];
+ return products[id]={id,key,colour,hex,images:images.map(x=>"r1139-"+x),description,cat:0,style:"Embroidered",code:"R1139",name:"Floral Embroidered Shirt",price:799,sizes:["M","L","XL","XXL"]};
+});

@@ -204,7 +204,7 @@ function setupPage() {
 function quickView(i) {
   const p = products[i];
   modal(
-    `<div class="peek">${img("sku" + i + "-0", p.name)}<h2>${p.name}</h2><p>${p.colour} · ${money(p.price)}</p><label>Choose size to add</label><div class="options">${p.sizes.map((n) => `<button data-add="${i}" data-fit="${n}">${n}</button>`).join("")}</div><a class="under" href="#item/${i}">View all photos & details</a></div>`,
+    `<div class="peek">${img(p.key?p.images[0]:"sku" + i + "-0", p.name)}<h2>${p.name}</h2><p>${p.colour} · ${money(p.price)}</p><label>Choose size to add</label><div class="options">${p.sizes.map((n) => `<button data-add="${i}" data-fit="${n}">${n}</button>`).join("")}</div><a class="under" href="#item/${i}">View all photos & details</a></div>`,
   );
 }
 function showBag() {
@@ -220,7 +220,7 @@ function showBag() {
         ? [...groups.values()]
             .map(({ i, size, index, qty }) => {
               const p = products[i];
-              return `<div class="bagrow"><a href="#item/${i}">${img("sku" + i + "-0", p.name)}</a><div>${p.name} · ${money(p.price * qty)}<div><select data-resize="${index}" aria-label="Size for ${p.name}">${sizeOptions(p, size)}</select><button data-remove="${index}" aria-label="Decrease">−</button>${qty}<button data-more="${index}" aria-label="Increase">+</button></div><button data-later="${index}">Move to wishlist</button> <button data-delete="${index}">Remove</button></div></div>`;
+              return `<div class="bagrow"><a href="#item/${i}">${img(p.key?p.images[0]:"sku" + i + "-0", p.name)}</a><div>${p.name}${p.key?" · "+p.colour:""} · ${money(p.price * qty)}<div><select data-resize="${index}" aria-label="Size for ${p.name}">${sizeOptions(p, size)}</select><button data-remove="${index}" aria-label="Decrease">−</button>${qty}<button data-more="${index}" aria-label="Increase">+</button></div><button data-later="${index}">Move to wishlist</button> <button data-delete="${index}">Remove</button></div></div>`;
             })
             .join("") +
           `<p class="row">Subtotal <strong>${money(bag.reduce((s, x) => s + products[x.i].price, 0))}</strong></p><button class="primary wide" data-act="bagask">Enquire on WhatsApp</button>`
