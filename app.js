@@ -72,7 +72,7 @@ function card(p) {
 const grid = (ids) =>
   `<div class="grid">${ids.map((i) => card(products[i])).join("")}</div>`;
 const arrivals = [
-  prints[0].id, checks[0].id, shades[0].id,
+  zipPolos[0].id, stripedPolos[0].id, prints[0].id, checks[0].id, shades[0].id,
   1, 22, 6, 15, 24, 37, 48, 59, 25, 35, 45, 52, 0, 3, 9, 14, 18, 8, 21,
 ];
 function home() {
@@ -163,7 +163,7 @@ function listing(page, id) {
         : category
           ? products.filter((p) => p.cat === id).sort((a,b)=>Number(!!b.prints)-Number(!!a.prints)||Number(!!b.checks)-Number(!!a.checks)||Number(!!b.key)-Number(!!a.key))
           : page === "new"
-            ? [...prints.map(q=>q.id), ...checks.map(q=>q.id), ...shades.map(q=>q.id), 23, ...arrivals.slice(3)].map(
+            ? [...newPolos.map(q=>q.id), ...prints.map(q=>q.id), ...checks.map(q=>q.id), ...shades.map(q=>q.id), 23, ...arrivals.slice(5)].map(
                 (i) => products[i],
               )
             : products;
@@ -256,7 +256,7 @@ function item(i) {
       i === 0 || i === 21
         ? [0, 21]
         : products.filter((x) => x.name === p.name).map((x) => x.id);
-  const views = p.images, range = p.prints ? prints : p.checks ? checks : shades;
+  const views = p.images, range = p.polo==="zip" ? zipPolos : p.polo ? stripedPolos : p.prints ? prints : p.checks ? checks : shades;
   const photos = views
     .map(
       (s, j) =>
@@ -265,15 +265,15 @@ function item(i) {
     .join("");
   return `<div class="crumb"><a href="#home">Home</a> / <a href="#category/${p.cat}">${categories[p.cat]}</a> / ${p.name}</div>
  <div class="product split ${p.key?"sample":""}"><div class="gallery">${i === 0 ? '<div class="mobile gallery-actions"><a href="#category/0" aria-label="Back to shirts">←</a>' + heart(i) + "</div>" : ""}<div class="pics">${photos}</div>${p.images.length > 1 ? `<div class="dots">${p.images.map((src, j) => `<button aria-label="Photo ${j + 1}" data-dot="${j}">${img(src)}</button>`).join("")}</div>` : ""}</div>
- ${p.key?`<section><small class="ref">SHIRTS &nbsp; / &nbsp; ${p.prints?"ZARA · M1179":p.checks?"U.S. POLO ASSN.":"R1139"}</small><h1>${p.prints?"Super Slim Fit <br><i>Printed Shirt</i>":p.checks?"Tailored Fit <br><i>Check Shirt</i>":"Floral Embroidered <br><i>Shirt</i>"}</h1>
+ ${p.key?`<section><small class="ref">${categories[p.cat].toUpperCase()} &nbsp; / &nbsp; ${p.polo?p.code:p.prints?"ZARA · M1179":p.checks?"U.S. POLO ASSN.":"R1139"}</small><h1>${p.polo==="zip"?"Quarter-Zip <i>Polo</i>":p.polo?"Striped Collar <i>Polo</i>":p.prints?"Super Slim Fit <br><i>Printed Shirt</i>":p.checks?"Tailored Fit <br><i>Check Shirt</i>":"Floral Embroidered <br><i>Shirt</i>"}</h1>
 <div class="price">${money(p.price)}</div>
-<div class="shadeName">Colour &nbsp;·&nbsp; <strong>${p.colour}</strong><button class="under" onclick="zoomView(${views.length-1})">Original colours</button></div>
-<div class="swatches ${p.prints?"printed":p.checks?"plaid":""}" aria-label="Choose colour">${range.map(q=>`<a href="#item/${q.id}" aria-label="${q.colour}" title="${q.colour}" aria-current="${q.id===i}" style="--chip:${q.hex};--stripe:${["ink","plum","onyx"].includes(q.key)?"#ffedcd99":"#40302866"}"></a>`).join("")}</div>
+<div class="shadeName">${p.polo==="zip"?"Design":"Colour"} &nbsp;·&nbsp; <strong>${p.colour}</strong><button class="under" onclick="zoomView(${views.length-1})">Original colours</button></div>
+<div class="swatches ${p.polo||p.prints?"printed":p.checks?"plaid":""}" aria-label="Choose colour">${range.map(q=>`<a href="#item/${q.id}" aria-label="${q.polo==="zip"?q.code+" · ":""}${q.colour}" title="${q.colour}" aria-current="${q.id===i}" style="--chip:${q.hex};--stripe:${["ink","plum","onyx"].includes(q.key)?"#ffedcd99":"#40302866"}"></a>`).join("")}</div>
 <label>Size</label><div class="options">${p.sizes.map(n=>`<button data-size="${n}">${n}</button>`).join("")}</div>
-<p class="copy">${p.description}${p.prints?" Button-down collar and long sleeves. See original photos for exact colours and print.":p.checks?"":" trace the front and sleeves. Finished with a pointed collar and buttoned cuffs."}</p>
+<p class="copy">${p.description}${p.polo?" Model images are AI-generated. Check the original photo for colour and logo details.":p.prints?" Button-down collar and long sleeves. See original photos for exact colours and print.":p.checks?"":" trace the front and sleeves. Finished with a pointed collar and buttoned cuffs."}</p>
 <button class="primary wide" data-act="ask">Enquire on WhatsApp</button>
 <button class="outline wide" data-quick="${i}">Add to bag</button>
-<button class="under labelLink" onclick="zoomView(2)">${p.prints||p.checks?"View original product photo":"View original label &amp; stitching"}</button>
+<button class="under labelLink" onclick="zoomView(2)">${p.polo||p.prints||p.checks?"View original product photo":"View original label &amp; stitching"}</button>
 ${heart(i,"Save to wishlist")}
 <details><summary>Size &amp; fit</summary>Available in M, L, XL and XXL. Ask the store for measurements.</details>
 <details><summary>Visit the store</summary><a href="#visit">Near NTR Circle, Patamata, Vijayawada · Directions</a></details>
@@ -285,7 +285,7 @@ ${heart(i,"Save to wishlist")}
  <details><summary>Product details</summary>${p.style} · ${p.colour}. Ask our Patamata team for fabric, fit and care details.</details>
  <details><summary>Visit the store</summary><a href="#visit">Near NTR Circle, Patamata, Vijayawada · Directions</a></details></section>
 `}</div>
-${p.key?`<section class="more ${p.prints||p.checks?"checksMore":""}"><h2>You may also like <i>this</i></h2><div>${range.filter(q=>q.id!==i).map(q=>`<a href="#item/${q.id}"><div>${img(q.images[0],q.colour)}${img(q.images[1],"")}</div><span><b style="background:${q.hex}"></b>${q.colour}</span></a>`).join("")}</div></section>`:` <section class="pad"><h2>You may also like</h2>${grid(
+${p.key?`<section class="more ${p.polo||p.prints||p.checks?"checksMore":""}"><h2>You may also like <i>this</i></h2><div>${range.filter(q=>q.id!==i).map(q=>`<a href="#item/${q.id}"><div>${img(q.images[0],q.colour)}${img(q.images[1],"")}</div><span><b style="background:${q.hex}"></b>${q.polo==="zip"?q.code+" · ":""}${q.colour}</span></a>`).join("")}</div></section>`:` <section class="pad"><h2>You may also like</h2>${grid(
    products
      .filter((x) => x.cat === p.cat && x.id !== i)
      .slice(0, 4)
@@ -303,7 +303,7 @@ function enquire(ids, items) {
   const lines = ids.map((i, index) => {
     let p = products[i],
       size = items ? items[index].size : selectedSize;
-    if(p.code) return [p.name,p.colour,size && "Size "+size,p.code,money(p.price)].filter(Boolean).join(" · ");
+    if(p.code) return [p.name,p.colour,size && "Size "+size,p.polo==="zip"?"":p.code,money(p.price)].filter(Boolean).join(" · ");
     return (
       p.name +
       " · " +

@@ -212,3 +212,37 @@ const prints = [
  const images=[key+'-look',key+'-shirt',key+'-detail',...new Set([...photos,'all'])].map(x=>'m1179-'+x);
  return products[id]={id,key,colour,hex,images,description,cat:0,style:'Printed',code:'M1179',name:'Super Slim Fit Printed Shirt',price:599,sizes:['M','L','XL','XXL'],prints:true};
 });
+
+function poloRange(group, variants) {
+  const zip = group === 'zip';
+  return variants.map(([key, colour, hex, graphic]) => {
+    const id = products.length;
+    const code = graphic || 'Tommy Hilfiger';
+    const name = zip ? graphic + ' Quarter-Zip Polo' : 'Striped Collar Polo';
+    const images = [key+'-look', key+'-shirt', group].map(x=>'polo-'+x);
+    const description = zip
+      ? 'Fine horizontal ribs, a short zip and a '+(key==='snow'?'black':'white')+' collar. The '+graphic+' lettering sits across the chest.'
+      : 'A black collar with red and white stripes, a short button placket and long sleeves.';
+    return products[id] = {id,key,colour,hex,images,description,cat:1,style:zip?'Quarter-Zip':'Polos',
+      code,name,price:350,sizes:['M','L','XL','XXL'],polo:group};
+  });
+}
+const stripedPolos = poloRange('stripe', [
+  ['red','Scarlet Red','#e60018'],
+  ['black','Black','#111014'],
+  ['cream','Champagne Beige','#efd2b0'],
+  ['rust','Brick Brown','#8d3c35'],
+  ['white','White','#fafafa'],
+  ['yellow','Sunflower Yellow','#ffca05']
+]);
+const zipPolos = poloRange('zip', [
+  ['blue','Powder Blue','#95afc5','Burberry'],
+  ['coffee','Chocolate Brown','#493022','Essentials'],
+  ['crimson','Crimson Red','#ab001d','Tommy Jeans'],
+  ['grey','Silver Grey','#bababe','Adidas'],
+  ['jet','Black','#121113','Polo'],
+  ['sand','Camel','#d6ad6f','Porsche'],
+  ['snow','White','#fffafa','Jordan'],
+  ['khaki','Olive Khaki','#b8a364','Polo Sport']
+]);
+const newPolos = zipPolos.flatMap((top,i)=>stripedPolos[i]?[top,stripedPolos[i]]:[top]);

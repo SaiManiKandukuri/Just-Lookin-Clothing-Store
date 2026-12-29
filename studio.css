@@ -739,3 +739,6 @@ main {
 
 .printed.swatches{flex-wrap:wrap;gap:10px}
 @media(max-width:700px){.printed.swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.printed.swatches a{width:100%;height:auto;aspect-ratio:1}.sample:has(.printed) .pics .zoom:nth-child(-n+2){height:150vw!important}}
+
+.sample:has(.printed) .pics .zoom[data-photo^="polo-"]:nth-child(3) img{object-fit:contain}
+.more span b{flex-shrink:0}
