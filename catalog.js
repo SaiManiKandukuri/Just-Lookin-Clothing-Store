@@ -197,3 +197,18 @@ const checks=[["ink", "Midnight Navy", "#252c40", "52 (1)", "Dusty rose lines cr
  const images=[key+'-look',key+'-shirt',detail,'53 (1)'].map(x=>'check-'+x);
  return products[id]={id,key,colour,hex,images,description,cat:0,style:'Checked',code:'USPA Checks',name:'Tailored Fit Check Shirt',price:499,sizes:['M','L','XL','XXL'],checks:true};
 });
+
+const prints = [
+ ['black','Black Geometric','#151418',['collar','black','fabric','hanger','pair'],'Fine ivory sunbursts and diamonds on black.'],
+ ['rose','Dusty Rose Palm','#b58a89',['trio','hangers'],'Layered palm leaves in ivory and mauve on dusty rose.'],
+ ['olive','Olive Floral','#524f32',['warm','duo'],'Small outlined flowers trail across an olive green base.'],
+ ['navy','Petrol Navy Floral','#10293b',['trio','hangers'],'Tonal blue flowers with pale centres on deep navy.'],
+ ['ivory','Ivory Palm','#ebe6d2',['warm','duo'],'Fine olive and grey lines sketch palm leaves across ivory.'],
+ ['brown','Espresso Geometric','#311c19',['all'],'A dark brown base with fine geometric stripes and sunbursts.'],
+ ['white','White Floral','#eef0ef',['trio','pair','hangers','care'],'Powder blue flowers with dark centres on white.'],
+ ['butter','Butter Beige Floral','#e2c394',['warm'],'Delicate brown flower outlines on warm butter beige.']
+].map(([key,colour,hex,photos,description])=>{
+ const id=products.length;
+ const images=[key+'-look',key+'-shirt',key+'-detail',...new Set([...photos,'all'])].map(x=>'m1179-'+x);
+ return products[id]={id,key,colour,hex,images,description,cat:0,style:'Printed',code:'M1179',name:'Super Slim Fit Printed Shirt',price:599,sizes:['M','L','XL','XXL'],prints:true};
+});

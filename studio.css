@@ -736,3 +736,6 @@ main {
 .checksMore>div{grid-template-columns:repeat(3,1fr);gap:30px 16px}
 @media(max-width:1000px){.plaid.swatches{grid-template-columns:repeat(5,39px);gap:9px 15px}}
 @media(max-width:700px){.checksMore>div{grid-template-columns:repeat(2,1fr);gap:22px 10px}.sample:has(.plaid) .pics .zoom:nth-child(-n+2){height:150vw!important}}
+
+.printed.swatches{flex-wrap:wrap;gap:10px}
+@media(max-width:700px){.printed.swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.printed.swatches a{width:100%;height:auto;aspect-ratio:1}.sample:has(.printed) .pics .zoom:nth-child(-n+2){height:150vw!important}}
