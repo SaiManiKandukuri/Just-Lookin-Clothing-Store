@@ -191,3 +191,9 @@ const shades=[
  const images=k?[key+'-front',key+'-angle',label,full,'49']:['front','angle','label','51','49'];
  return products[id]={id,key,colour,hex,images:images.map(x=>"r1139-"+x),description,cat:0,style:"Embroidered",code:"R1139",name:"Floral Embroidered Shirt",price:799,sizes:["M","L","XL","XXL"]};
 });
+
+const checks=[["ink", "Midnight Navy", "#252c40", "52 (1)", "Dusty rose lines cross a deep navy base. Try it with ecru denim and a dark brown belt."], ["sage", "Sage Green", "#b9c2a8", "53", "A pale green check with fine yellow lines. Roll the cuffs and pair it with charcoal trousers."], ["onyx", "Black & Gold", "#201f1d", "51", "Ivory and ochre lines stand out against black. Pair with straight blue jeans."], ["lemon", "Lemon", "#efebaf", "52", "Light blue lines soften the lemon check. Wear with dark indigo denim."], ["plum", "Deep Plum", "#402936", "52 (1)", "Subtle charcoal checks on plum. Pair with cream pleated trousers."], ["blue", "Sky Blue", "#93b3dd", "53", "A soft blue check with cream lines. Try white jeans and a tan belt."], ["peach", "Peach", "#e4b8a1", "53", "Muted peach with fine grey checks. Wear with navy trousers and a steel watch."], ["ivory", "Ivory & Black", "#ece3d3", "53", "Black and camel lines on ivory. Pair with black pleated trousers."], ["grey", "Pearl Grey", "#bcb7b1", "52", "Powder blue lines run through a light grey check. Try deep brown trousers."], ["honey", "Honey", "#deb879", "53", "Warm golden checks with pale blue lines. Style with white denim."]].map(([key,colour,hex,detail,description])=>{
+ const id=products.length;
+ const images=[key+'-look',key+'-shirt',detail,'53 (1)'].map(x=>'check-'+x);
+ return products[id]={id,key,colour,hex,images,description,cat:0,style:'Checked',code:'USPA Checks',name:'Tailored Fit Check Shirt',price:499,sizes:['M','L','XL','XXL'],checks:true};
+});

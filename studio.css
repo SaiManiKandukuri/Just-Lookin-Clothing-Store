@@ -730,3 +730,9 @@ main {
 .more b{width:14px;height:14px;border-radius:50%;border:1px solid #0002}
 @media(max-width:700px){.more{padding:0 5vw 95px}.more h2{font-size:9vw;margin-bottom:18px}.more>div{grid-template-columns:repeat(2,1fr);gap:24px 10px}.more span{font-size:14px;margin-top:8px}.swatches{gap:clamp(5px,3vw,15px)}.shadeName button{font-size:10px}.shadeName{font-size:14px}}
 .sample .price{font-size:26px;padding-bottom:12px}.sample .options{margin:9px 0 15px}.sample .labelLink{margin:15px 0}.sample .copy{margin-bottom:12px}.sample .swatches{margin-bottom:16px}
+
+.plaid.swatches{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.plaid.swatches a{width:100%;max-width:39px;height:auto;aspect-ratio:1;background:repeating-linear-gradient(90deg,transparent 0 5px,var(--stripe) 5px 6px,transparent 6px 8px,var(--stripe) 8px 9px,transparent 9px 13px),repeating-linear-gradient(0deg,transparent 0 5px,var(--stripe) 5px 6px,transparent 6px 8px,var(--stripe) 8px 9px,transparent 9px 13px),var(--chip)}
+.checksMore>div{grid-template-columns:repeat(3,1fr);gap:30px 16px}
+@media(max-width:1000px){.plaid.swatches{grid-template-columns:repeat(5,39px);gap:9px 15px}}
+@media(max-width:700px){.checksMore>div{grid-template-columns:repeat(2,1fr);gap:22px 10px}.sample:has(.plaid) .pics .zoom:nth-child(-n+2){height:150vw!important}}
