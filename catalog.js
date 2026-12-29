@@ -317,7 +317,7 @@ const linens = [
 ].map(([key,colour,hex,group])=>{
  const id=products.length;
  const images=[key+'-look',key+'-fit',key+'-detail','group'+group,'range'].map(x=>'linen-'+x);
- const style=key==='stripe'?'Striped':key==='sand'?'Embroidered':'Solid';
+ const style='Linen';
  return products[id]={id,key,colour,hex,images,cat:0,style,code:'Linen Club Studio',name:'Contemporary Fit '+style+' Shirt',
  price:799,sizes:['M','L','XL','XXL'],linen:true,
  description:(key==='stripe'?'Narrow oat and ivory stripes. ':key==='sand'?'A delicate sprig at the collar. ':'')+'Pointed collar and a textured weave. Model photos are AI-generated. See original photos for colour, logo and garment details.'};
