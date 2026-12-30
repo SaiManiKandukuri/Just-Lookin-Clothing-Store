@@ -67,7 +67,7 @@ function heart(i, label = "") {
 }
 function card(p) {
   const { id, name, colour, price, images } = p;
-  return `<article><a href="#item/${id}"><div class="photo p${id}${p.jq||p.lac||p.linen||p.solid?" solidCard":p.trouser?" trousersCard":""}"><img loading="lazy" src="assets/${id === 0 ? 0 : id === 16 ? 16 : images[0]}.jpg" alt="${name}"><img loading="lazy" class="alternate" src="assets/${p.key?images[1]:"sku"+id+"-2"}.jpg" alt=""></div><div class="caption">${name}<small>${colour}</small>${money(price)}</div></a>${heart(id)}<div class="buys"><button data-preview="${id}">Quick view</button><button data-quick="${id}">+ Add</button></div></article>`;
+  return `<article><a href="#item/${id}"><div class="photo p${id}${p.jq||p.lac||p.linen||p.solid?" solidCard":p.trouser?" trousersCard":""}"><img loading="lazy" src="assets/${id === 0 ? 0 : id === 16 ? 16 : images[0]}.jpg" alt="${name}"><img loading="lazy" class="alternate" src="assets/${p.key?images[1]:"sku"+id+"-2"}.jpg" alt=""></div><div class="caption"><span>${name}</span><small>${colour}</small>${money(price)}</div></a>${heart(id)}<div class="buys"><button data-preview="${id}">Quick view</button><button data-quick="${id}">+ Add</button></div></article>`;
 }
 const grid = (ids) =>
   `<div class="grid">${ids.map((i) => card(products[i])).join("")}</div>`;
@@ -150,7 +150,7 @@ function move(dir) {
   schedule();
 }
 function occasions() {
-  return `<section class="occasions"><h2>Dress for the <i>occasion</i></h2><div>${looks.map(([n], i) => `<a href="#look/${i}"><picture><source media="(max-width:700px)" srcset="assets/mobilelook${i}.jpg">${img("look" + i, n)}</picture></a>`).join("")}</div></section>`;
+  return `<section class="occasions"><h2>Dress for the <i>occasion</i></h2><div>${looks.map(([n], i) => `<a href="#look/${i}">${img(products[looks[i][1][0]].images[0])}<span>${n} ↗</span></a>`).join("")}</div></section>`;
 }
 function listing(page, id) {
   const search = page === "search",
@@ -161,7 +161,7 @@ function listing(page, id) {
       : page === "trending"
         ? popular.map((i) => products[i])
         : category
-          ? products.filter((p) => p.cat === id).sort((a,b)=>Number(!!b.jq)-Number(!!a.jq)||Number(!!b.lac)-Number(!!a.lac)||Number(!!b.linen)-Number(!!a.linen)||Number(!!b.solid)-Number(!!a.solid)||Number(!!b.prints)-Number(!!a.prints)||Number(!!b.checks)-Number(!!a.checks)||Number(!!b.key)-Number(!!a.key))
+          ? id === 3 ? formalEdit.map(i=>products[i]) : products.filter((p) => p.cat === id).sort((a,b)=>Number(!!b.jq)-Number(!!a.jq)||Number(!!b.lac)-Number(!!a.lac)||Number(!!b.linen)-Number(!!a.linen)||Number(!!b.solid)-Number(!!a.solid)||Number(!!b.prints)-Number(!!a.prints)||Number(!!b.checks)-Number(!!a.checks)||Number(!!b.key)-Number(!!a.key))
           : page === "new"
             ? [...jacquard.map(q=>q.id), ...lacoste.map(q=>q.id), ...linens.map(q=>q.id), ...solids.map(q=>q.id), ...trousers.map(q=>q.id), ...newPolos.map(q=>q.id), ...prints.map(q=>q.id), ...checks.map(q=>q.id), ...shades.map(q=>q.id), 23, ...arrivals.slice(10)].map(
                 (i) => products[i],
@@ -169,7 +169,7 @@ function listing(page, id) {
             : products;
   const opts = (key, values) =>
     `<label>${key}<select name="${key}"><option value="">All</option>${[...new Set(values)].map((s) => `<option ${filters[key] === s ? "selected" : ""}>${s}</option>`).join("")}</select></label>`;
-  main.innerHTML = `${page === "look" ? `<section class="occasionTitle"><label>Dress for the occasion</label><h1>${looks[id][0]} <i>collection</i></h1>${looks.map(([n], k) => `<a class="${k === id ? "active" : ""}" href="#look/${k}">${n}</a>`).join("")}</section>` : ""}${category && id >= 5 ? `<h1 class="pad">${categories[id]}</h1>` : category ? `<div class="banner">${img("banner" + id, categories[id])}</div>` : ""}
+  main.innerHTML = `${page === "look" ? `<section class="occasionTitle"><label>Dress for the occasion</label><h1>${looks[id][0]} <i>collection</i></h1>${looks.map(([n], k) => `<a class="${k === id ? "active" : ""}" href="#look/${k}">${n}</a>`).join("")}</section>` : ""}${category && (id >= 5 || id === 3) ? `<h1 class="pad">${categories[id]}</h1>` : category ? `<div class="banner">${img("banner" + id, categories[id])}</div>` : ""}
  <section class="pad catalogue">${search ? `<label class="searchbar">${icon("search")}<input id="query" type="search" placeholder="Search the collection" aria-label="Search products"></label>` : ""}
  <div class="row tools">${category || page === "look" ? `<div class="tabs">${["All", ...new Set(list.map((p) => (category ? p.style : categories[p.cat])))].map((n) => `<button data-tab="${n}">${n}</button>`).join("")}</div>` : search ? '<span id="results"></span>' : page === "trending" ? "<h1>Trending <i>now</i></h1>" : "<h1>New <i>arrivals</i></h1>"}
  <button data-act="filter">Filter +</button><select id="sort" aria-label="Sort products"><option value="">Sort by: Newest</option><option value="asc">Price: Low to high</option><option value="desc">Price: High to low</option></select></div>

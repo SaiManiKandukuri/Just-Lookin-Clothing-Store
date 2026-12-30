@@ -773,3 +773,45 @@ main {
 .sample .pics .zoom[data-photo^="rnew-"] img{object-fit:contain}
 .sample:has([data-photo^="rnew-"]) .swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .sample:has([data-photo^="rnew-"]) .swatches a{width:100%;max-width:48px;height:auto;aspect-ratio:1}
+
+/* Consistent product frames, including mixed shirt and trouser rows. */
+.grid article .photo{aspect-ratio:2/3}
+.grid article .photo img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.grid article:not(.wish article){align-self:stretch;display:flex;flex-direction:column;min-width:0}
+.grid article:not(.wish article)>a{flex:1;display:flex;flex-direction:column}
+.grid article:not(.wish article) .caption{flex:1;display:flex;flex-direction:column}
+.grid article:not(.wish article) .caption small{margin-top:auto}
+.occasions a{display:block;position:relative;aspect-ratio:2/3;color:white}
+.occasions a img{width:100%;height:100%;object-fit:cover;object-position:top}
+.occasions a span{position:absolute;inset:auto 0 0;padding:24% 6% 7%;background:linear-gradient(transparent,#130e09ce);font:clamp(19px,2.5vw,48px) Times;letter-spacing:-.04em}
+.editorial{display:grid;grid-template-columns:1fr 46%;padding:0;background:#30271e;color:#fff8ec;text-align:left;min-height:0}
+.editorial>div{padding:6vw}
+.editorial img{width:100%;height:56vw;object-fit:cover;object-position:center top}
+.editorial h2{line-height:.96;margin:2vw 0}
+.editorial h2 i{display:block}
+.editorial p{margin:0 0 2em}
+.editorial:hover{color:white}
+.model{aspect-ratio:2/3;max-width:100%;background:transparent;align-self:center;height:auto;width:min(100%,52vh)}
+.model img{width:100%;object-fit:cover}
+.line a{display:flex;align-items:center}
+.line a small{display:block;font-size:.85em;color:#665748;margin-top:4px}
+.line img{object-fit:cover;object-position:50% 24%;flex:none}
+.tip{font:clamp(14px,1.1vw,18px)/1.5 Arial;color:#594939;max-width:44ch;margin:0 0 1.4em}
+@media(max-height:740px) and (min-width:941px){
+.bill .tip{margin-bottom:8px;font-size:13px}
+.bill h3{margin:4px 0 8px}
+.bill .line{padding:5px 0}
+.bill .sum{padding:8px 0}
+}
+@media(max-width:700px){
+.model{width:min(100%,39svh)}
+.editorial{display:flex;position:relative;align-items:end;min-height:132vw}
+.editorial>div{z-index:1;background:linear-gradient(transparent,#211309d9);padding:22vw 6vw 9vw;width:100%}
+.editorial img{position:absolute;inset:0;height:100%}
+.editorial h2{margin:10px 0}
+.editorial h2 i{display:inline}
+.editorial p{margin-bottom:1.1em;font-size:14px}
+.occasions a span{font-size:5vw}
+.stageTop button{width:17vw;max-width:53px}
+.line a{min-width:0}
+}

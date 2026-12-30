@@ -23,16 +23,16 @@ function shelf(title, ids, dest) {
 }
 function homeSections() {
   const recent = stored("jlRecent").filter((x) => products[x]);
-  return `<section class="pad shopcats"><h2>Shop by <i>category</i></h2><div>${categories.map((n, i) => `<a href="#category/${i}">${img([0, 5, 9, 14, "belt", "sku50-2", "mc-navy-fit"][i])}<span>${n}</span></a>`).join("")}</div></section>
+  return `<section class="pad shopcats"><h2>Shop by <i>category</i></h2><div>${categories.map((n, i) => `<a href="#category/${i}">${img([0, 5, 9, "m1166-white-look", "belt", "sku50-2", "mc-navy-fit"][i])}<span>${n}</span></a>`).join("")}</div></section>
  <section id="weekly"><div class="stage"><div class="stageTop"><h2>Outfit of the <i>Week</i></h2><div>${weekly.map((_, k) => `<button data-week="${k}">0${k + 1}</button>`).join("")}</div></div>
  <div class="slides">${weekly.map(outfitPanel).join("")}</div></div></section>
  ${occasions()}
- <section class="editorial"><div><label>The linen edit</label><h2>Light on <i>layers.</i></h2><a href="#item/0" class="under">Explore the shirt</a></div></section>
+ <a class="editorial" href="#item/124"><div><label>The linen edit</label><h2>Light on <i>layers.</i></h2><p>Pearl Beige Linen · ${money(products[124].price)}</p><span class="under">Explore the shirt ⟶</span></div>${img("edit26-5","Pearl beige linen shirt")}</a>
  ${shelf("Trending <i>now</i>", popular.slice(0, 4), "trending")}
  <a href="#category/2" class="ribbon">${img("banner2", "Shop denim")}</a>
  ${shelf("The denim <i>collection</i>", [8, 38, 10, 41], "category/2")}
- <a href="#category/3" class="ribbon">${img("banner3", "Shop formalwear")}</a>
- ${shelf("The formal <i>edit</i>", [12, 13, 14, 46], "category/3")}
+
+ ${shelf("The formal <i>edit</i>", formalEdit.slice(0,4), "category/3")}
  ${shelf("Finishing <i>touches</i>", [16, 17, 18, 53], "category/4")}
  ${recent.length ? shelf("Recently <i>viewed</i>", recent) : ""}
  <section class="inside"><div><label>Patamata · Vijayawada</label><h2>Inside <i>Just Lookin</i></h2><p>See the collection up close and try your favourites in store.</p><button class="under" data-act="walk">▷ Watch the walk from the main road</button></div><video controls muted playsinline preload="none" poster="assets/store.jpg" src="assets/inside.mp4"></video></section>
@@ -43,13 +43,13 @@ function sizeOptions(p, current) {
     .map((s) => `<option ${s === current ? "selected" : ""}>${s}</option>`)
     .join("");
 }
-function outfitPanel([name, ids, points], k) {
-  return `<section class="outfit" data-panel="${k}" ${k ? "inert" : ""}><div class="model">${img("week" + k, name)}${points.map(([x, y], j) => `<button style="left:${x}%;top:${y}%" aria-label="View ${products[ids[j]].name}" data-preview="${ids[j]}">+</button>`).join("")}</div>
- <div class="bill"><label>Look 0${k + 1} / 04</label><h3>${name}</h3>
+function outfitPanel([name, ids, points, tip], k) {
+  return `<section class="outfit" data-panel="${k}" ${k ? "inert" : ""}><div class="model">${img("edit26-" + k, name)}${points.map(([x, y], j) => `<button style="left:${x}%;top:${y}%" aria-label="View ${products[ids[j]].name}" data-preview="${ids[j]}">+</button>`).join("")}</div>
+ <div class="bill"><label>Look 0${k + 1} / 0${weekly.length}</label><h3>${name}</h3><p class="tip">${tip}</p>
  ${ids
    .map((i) => {
      let p = products[i];
-     return `<div class="line"><input type="checkbox" checked value="${i}" aria-label="Include ${p.name}"><a href="#item/${i}">${img("sku" + i + "-4")}${p.name}</a><select aria-label="Size for ${p.name}">${sizeOptions(p, p.sizes[1])}</select><span>${money(p.price)}</span></div>`;
+     return `<div class="line"><input type="checkbox" checked value="${i}" aria-label="Include ${p.name}"><a href="#item/${i}">${img(p.images[0])}<div>${p.name}<small>${p.colour}</small></div></a><select aria-label="Size for ${p.name}">${sizeOptions(p, p.sizes[1])}</select><span>${money(p.price)}</span></div>`;
    })
    .join("")}
  <div class="row sum">Selected total <output></output></div>
@@ -85,10 +85,10 @@ function showWeek(k) {
 function scrollWeek(k) {
   const w = $("#weekly"),
     d = w.offsetHeight - $(".stage").offsetHeight;
-  k = (k + 4) % 4;
+  k = (k + weekly.length) % weekly.length;
   if (d > 5)
     window.scrollTo({
-      top: scrollY + w.getBoundingClientRect().top + (d * k) / 3,
+      top: scrollY + w.getBoundingClientRect().top + (d * k) / (weekly.length - 1),
       behavior: "smooth",
     });
   else showWeek(k);
@@ -111,24 +111,11 @@ function scrollFrame() {
     if (d > 5)
       showWeek(
         Math.min(
-          3,
-          Math.max(0, Math.round((-3 * w.getBoundingClientRect().top) / d)),
+          weekly.length - 1,
+          Math.max(0, Math.round(((1-weekly.length) * w.getBoundingClientRect().top) / d)),
         ),
       );
-    if (!reduced.matches) {
-      const e = $(".editorial");
-      e.style.backgroundPosition =
-        "50% " +
-        (50 +
-          Math.max(
-            -20,
-            Math.min(
-              20,
-              (e.getBoundingClientRect().top / innerHeight - 0.3) * 25,
-            ),
-          )) +
-        "%";
-    }
+
   }
 }
 function requestFrame() {

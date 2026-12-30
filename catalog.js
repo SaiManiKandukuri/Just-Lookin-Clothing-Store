@@ -105,79 +105,19 @@ const products = [
   ];
   return { id, name, price, colour, style, images, cat, sizes };
 });
+const formalEdit = [110,101,111,98,112,104,109,99,119,102,121,105,156,166,115,116];
 const looks = [
-  [
-    "Campus",
-    [
-      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 17, 18, 19, 21, 22, 24, 25, 27, 28, 30,
-      31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 48, 52, 53, 54, 55, 56,
-    ],
-  ],
-  [
-    "Work",
-    [
-      0, 2, 5, 8, 12, 13, 14, 15, 16, 17, 20, 21, 22, 23, 28, 31, 33, 42, 43,
-      46, 47, 49, 50, 52, 53,
-    ],
-  ],
-  [
-    "Weekend",
-    [
-      0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
-      27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 48, 50, 51,
-      52, 53, 54, 55, 56,
-    ],
-  ],
-  [
-    "Celebrations",
-    [
-      0, 1, 10, 12, 13, 14, 15, 16, 17, 20, 23, 26, 29, 33, 36, 43, 44, 45, 46,
-      47, 49, 50, 51, 53, 57, 58, 59,
-    ],
-  ],
+  ["Campus", [90,99,145,98,84,104,151,101,95,105,67,100]],
+  ["Work", [110,101,111,98,112,104,156,99,124,102,109,105]],
+  ["Weekend", [60,98,124,102,90,99,62,104,65,105,130,103]],
+  ["Celebrations", [165,104,63,98,61,102,119,101,76,105,140,99]]
 ];
-// Order of each item's hotspot is the same as its product ID in this look.
 const weekly = [
-  [
-    "Campus Essential",
-    [4, 9, 48, 18],
-    [
-      [55, 30],
-      [42, 62],
-      [36, 90],
-      [26, 12],
-    ],
-  ],
-  [
-    "Modern Gentleman",
-    [15, 13, 49, 16],
-    [
-      [52, 28],
-      [43, 65],
-      [55, 92],
-      [49, 46],
-    ],
-  ],
-  [
-    "Weekend Escape",
-    [0, 30, 42, 50],
-    [
-      [33, 33],
-      [53, 28],
-      [53, 62],
-      [45, 92],
-    ],
-  ],
-  [
-    "After Dark",
-    [26, 43, 53, 51],
-    [
-      [51, 26],
-      [43, 65],
-      [81, 49],
-      [55, 92],
-    ],
-  ],
+  ["Coastal Rust", [60,98], [[57,32],[55,62]], "Ivory trousers pick up the cream embroidery. Roll the cuffs twice and leave the shirt untucked."],
+  ["The Nine to Five", [110,101], [[44,25],[45,59]], "Tuck the white shirt into light grey trousers. A slim black belt and matching shoes keep the lines clean."],
+  ["Courtside Blue", [90,99], [[58,35],[48,58]], "Wear the zip just below the collar. White trainers echo the trim against midnight navy."],
+  ["After Hours", [165,104], [[44,32],[55,62]], "Let the burgundy jacquard catch the light. Keep the trousers and loafers black."],
+  ["Linen at Noon", [124,102], [[44,30],[54,62]], "Pair pearl beige linen with chocolate brown trousers. Leave the collar open and finish with suede loafers."]
 ];
 
 const shades=[
