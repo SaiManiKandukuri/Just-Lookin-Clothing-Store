@@ -23,14 +23,14 @@ function shelf(title, ids, dest) {
 }
 function homeSections() {
   const recent = stored("jlRecent").filter((x) => products[x]);
-  return `<section class="pad shopcats"><h2>Shop by <i>category</i></h2><div>${categories.map((n, i) => `<a href="#category/${i}">${img([0, 5, 9, "m1166-white-look", "belt", "sku50-2", "mc-navy-fit"][i])}<span>${n}</span></a>`).join("")}</div></section>
+  return `<section class="pad shopcats"><h2>Shop by <i>category</i></h2><div>${categories.map((n, i) => `<a href="#category/${i}">${img([0, 5, denim[4].images[0], "m1166-white-look", "belt", "sku50-2", "mc-navy-fit"][i])}<span>${n}</span></a>`).join("")}</div></section>
  <section id="weekly"><div class="stage"><div class="stageTop"><h2>Outfit of the <i>Week</i></h2><div>${weekly.map((_, k) => `<button data-week="${k}">0${k + 1}</button>`).join("")}</div></div>
  <div class="slides">${weekly.map(outfitPanel).join("")}</div></div></section>
  ${occasions()}
  <a class="editorial" href="#item/124"><div><label>The linen edit</label><h2>Light on <i>layers.</i></h2><p>Pearl Beige Linen · ${money(products[124].price)}</p><span class="under">Explore the shirt ⟶</span></div>${img("edit26-5","Pearl beige linen shirt")}</a>
  ${shelf("Trending <i>now</i>", popular.slice(0, 4), "trending")}
  <a href="#category/2" class="ribbon">${img("banner2", "Shop denim")}</a>
- ${shelf("The denim <i>collection</i>", [8, 38, 10, 41], "category/2")}
+ ${shelf("The denim <i>collection</i>", [denim[4].id, denim[3].id, denim[2].id, denim[8].id], "category/2")}
 
  ${shelf("The formal <i>edit</i>", formalEdit.slice(0,4), "category/3")}
  ${shelf("Finishing <i>touches</i>", [16, 17, 18, 53], "category/4")}

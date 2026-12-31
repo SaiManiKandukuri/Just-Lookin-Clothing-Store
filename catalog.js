@@ -303,3 +303,109 @@ const jacquard = [
  price:599,sizes:['M','L','XL','XXL'],jq:true,
  description:'Tonal horizontal bands alternate smooth and textured weaves. Button-down collar and a small moustache emblem on the chest pocket. Model photos are AI-generated. See the original for colour, stripe placement and logo details.'};
 });
+
+const denim = [
+ [
+  "gas",
+  "GAS",
+  "Ocean Blue",
+  "#24528a",
+  false,
+  "Crossed pocket stitching and a red tab."
+ ],
+ [
+  "diesel",
+  "Diesel",
+  "Jet Black",
+  "#111113",
+  false,
+  "Deep black denim with a grey waistband patch."
+ ],
+ [
+  "killer",
+  "Killer",
+  "Washed Indigo",
+  "#1c334d",
+  true,
+  "Whiskered indigo with a red coin-pocket motif and a silver V at the back."
+ ],
+ [
+  "wrangler",
+  "Wrangler",
+  "Faded Black",
+  "#25252b",
+  true,
+  "Faded black thighs and a striped flag on the coin pocket."
+ ],
+ [
+  "levis",
+  "Levi’s",
+  "Light Blue",
+  "#7b9dbc",
+  true,
+  "Light wash with a red tab and curved back-pocket stitching."
+ ],
+ [
+  "gstar",
+  "G-Star RAW",
+  "Charcoal Wash",
+  "#373739",
+  true,
+  "Charcoal fade with a printed coin pocket and tonal back stitching."
+ ],
+ [
+  "zara",
+  "ZARA",
+  "Classic Blue",
+  "#245b93",
+  true,
+  "Blue wash with a straight seam across the back pocket."
+ ],
+ [
+  "tommy",
+  "Tommy Hilfiger",
+  "Midnight Navy",
+  "#10172c",
+  false,
+  "Dark navy denim with crossing contrast stitching and a small flag."
+ ],
+ [
+  "mufti",
+  "Mufti",
+  "Smoky Grey",
+  "#858488",
+  false,
+  "Grey wash with angular contrast stitching."
+ ],
+ [
+  "superdry",
+  "Superdry",
+  "Vintage Navy",
+  "#172b46",
+  false,
+  "Washed dark blue with a curved double seam."
+ ],
+ [
+  "jack",
+  "Jack & Jones",
+  "Ice Grey",
+  "#b0acab",
+  false,
+  "Pale grey fade with tonal stitching."
+ ],
+ [
+  "uspa",
+  "U.S. Polo Assn.",
+  "Deep Blue",
+  "#122b5c",
+  false,
+  "Deep blue denim with a tan patch and tonal pocket detail."
+ ]
+].map(([key,code,colour,hex,front,description])=>{
+ const id=products.length, base='dnm-'+key;
+ const images=[base+'-look',base+'-back',base+'-detail'];
+ if(front) images.push(base+'-original');
+ images.push('dnm-range');
+ return products[id]={id,key,code,colour,hex,images,cat:2,style:'Denim',denim:true,
+   name:code+' Jeans',price:950,sizes:['40','42','44','46'],description};
+});
